@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "fluid": {
-    "name": "tconx:molten_kanilite",
-    "amount": 144
-  },
-  "result": "tconx:kanilite_ingot",
-  "cooling_time": 57
-}

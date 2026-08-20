@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "fluid": {
-    "name": "tconx:molten_aurostone",
-    "amount": 144
-  },
-  "result": "tconx:aurostone_ingot",
-  "cooling_time": 57
-}

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "fluid": {
-    "name": "tconx:molten_viberium",
-    "amount": 144
-  },
-  "result": "tconx:viberium_ingot",
-  "cooling_time": 57
-}

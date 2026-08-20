@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "fluid": {
-    "name": "tconx:molten_herdyeen",
-    "amount": 144
-  },
-  "result": "tconx:herdyeen_ingot",
-  "cooling_time": 57
-}

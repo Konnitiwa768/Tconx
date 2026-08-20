@@ -3,20 +3,28 @@ plugins {
     id 'java'
 }
 
-// pluginsブロックの後に書く必要がある
+sourceSets {
+    main {
+        resources {
+            srcDir 'src/main/resources'
+        }
+    }
+}
 
-group = 'com.sakalti.tconx'
-archivesBaseName = 'tconx'
+group = 'com.sakalti'
+archivesBaseName = 'sakalti'
 version = '1.0.0'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        // 1.16.5はJava 8で動作します
+        languageVersion = JavaLanguageVersion.of(8)
     }
 }
 
 minecraft {
-    mappings channel: 'official', version: '1.20.1'
+    // 1.16.5用の公式マッピングを指定
+    mappings channel: 'official', version: '1.16.5'
 
     runs {
         client {
@@ -45,17 +53,18 @@ repositories {
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.1.0'
-    compileOnly fg.deobf("curse.maven:mantle-74924:6642332")
-
-    // 正しい CurseForge 依存関係指定（slug-projectId: fileId）
-    compileOnly fg.deobf("curse.maven:tinkers-construct-74072:6266282")
+    // Minecraft Forge 1.16.5 の最新安定版を指定
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
+    
+    // 1.16.5 向けの Mantle と Tinkers' Construct (CurseMaven)
+    compileOnly fg.deobf("curse.maven:mantle-74924:3631982")
+    compileOnly fg.deobf("curse.maven:tinkers-construct-74072:3695126")
 }
 
 jar {
     manifest {
         attributes(
-            'Specification-Title': 'tconx',
+            'Specification-Title': 'sakalti',
             'Specification-Vendor': 'sakalti',
             'Specification-Version': '1.0.0',
             'Implementation-Title': project.name,
@@ -63,4 +72,8 @@ jar {
             'Implementation-Vendor': 'sakalti'
         )
     }
+}
+
+processResources {
+    duplicatesStrategy = 'INCLUDE'
 }
